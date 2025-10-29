@@ -5,10 +5,10 @@ const count = ref(0);
 let timer = null;
 
 const startTimer = () => {
-  if (timer) clearInterval(timer); // 防止重复点击启动多个计时器
+  if (timer) clearInterval(timer); 
   timer = setInterval(() => {
     count.value++;
-  }, 1000); // 每秒增加1
+  }, 1000);
 };
 
 const stopTimer = () => {
@@ -23,12 +23,10 @@ const resetTimer = () => {
   count.value = 0;
 };
 
-// 组件挂载时自动启动计时器
 onMounted(() => {
   startTimer();
 });
 
-// 组件卸载时清除计时器，防止内存泄漏
 onUnmounted(() => {
   stopTimer();
 });
@@ -72,9 +70,8 @@ h1 {
   margin-bottom: 30px;
 }
 
-/* 通用按钮样式，现在所有按钮都会使用这个 */
 .buttons button {
-  background-color: #007bff; /* 蓝色 */
+  background-color: #007bff;
   color: white;
   border: none;
   padding: 12px 25px;
@@ -92,5 +89,4 @@ h1 {
 .buttons button:active {
   background-color: #004085;
 }
-/* 其他针对 nth-child(2) 和 nth-child(3) 的特定样式都已删除 */
 </style>
